@@ -53,6 +53,7 @@ import {
 	getCmdPermData,
 	hasCommandPermissionRequirements
 } from "../../../core/functions/permissonsCalculator.js";
+import { brandName } from "../../../core/modules/branding.js";
 
 function formatPermGate(
 	permData: ReturnType<typeof getCmdPermData>,
@@ -246,7 +247,7 @@ export const command: Command = {
 		const categoryKey = (cat: CategoryData) =>
 			cat.name.toLowerCase().replace(/\s+/g, "_");
 
-		const footer = `© iHorizon ${new Date().getFullYear()}`;
+		const footer = `© ${brandName()} ${new Date().getFullYear()}`;
 		const categoryEmbeds: { [key: string]: EmbedBuilder } = {};
 		for (const cat of categories) {
 			const embed = new EmbedBuilder()

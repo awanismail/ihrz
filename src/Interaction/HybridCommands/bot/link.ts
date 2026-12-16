@@ -31,6 +31,7 @@ import {
 
 import { Command } from "../../../../types/command.js";
 import { LanguageData } from "../../../../types/languageData.js";
+import { WEBSITE_URL } from "../../../core/modules/guildWelcome.js";
 
 export const command: Command = {
 	name: "links",
@@ -71,7 +72,7 @@ export const command: Command = {
 		const websitebutton = new ButtonBuilder()
 			.setLabel(lang.links_website)
 			.setStyle(ButtonStyle.Link)
-			.setURL("https://ihorizon.org");
+			.setURL(WEBSITE_URL);
 
 		const gitlabbutton = new ButtonBuilder()
 			.setLabel(lang.links_gitlab)

@@ -25,6 +25,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import logger from "../logger.ts";
 import { resourcePath } from "./resources.js";
+import { brandEmojis } from "./branding.js";
 
 type LocalEmoji = {
 	Name: string;
@@ -289,8 +290,9 @@ class EmojisManager {
 
 	private writeInClient() {
 		if (!global.client) return;
-		client.iHorizon_Emojis = this
-			.final_appEmojis as typeof client.iHorizon_Emojis;
+		client.iHorizon_Emojis = brandEmojis(
+			this.final_appEmojis as Record<string, string>
+		) as typeof client.iHorizon_Emojis;
 		// Languages are cached with their emojis resolved: drop them so the
 		// next load uses the synced emoji ids.
 		for (const code of Object.keys(LangsData)) delete LangsData[code];

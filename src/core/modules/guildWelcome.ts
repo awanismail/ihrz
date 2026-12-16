@@ -41,11 +41,30 @@ import {
 
 import { LanguageData } from "../../../types/languageData.js";
 import { AvailableLanguage } from "../functions/getLanguageData.js";
+import { brand, brandUrl } from "./branding.js";
 
-export const DASHBOARD_URL = "https://dash.ihorizon.org";
-export const SUPPORT_URL = "https://discord.gg/ihorizon";
-export const DOCS_URL = "https://www.ihorizon.org/docs";
-export const WEBSITE_URL = "https://www.ihorizon.org";
+export const DASHBOARD_URL = brandUrl(
+	"https://dash.ihorizon.org",
+	brand.dashboardUrl,
+	brand.websiteUrl,
+	brand.supportUrl
+);
+export const SUPPORT_URL = brandUrl(
+	"https://discord.gg/ihorizon",
+	brand.supportUrl,
+	brand.websiteUrl
+);
+export const DOCS_URL = brandUrl(
+	"https://www.ihorizon.org/docs",
+	brand.docsUrl,
+	brand.websiteUrl,
+	brand.supportUrl
+);
+export const WEBSITE_URL = brandUrl(
+	"https://www.ihorizon.org",
+	brand.websiteUrl,
+	brand.supportUrl
+);
 export const REPOSITORY_URL = "https://gitlab.com/ihrz/ihrz";
 const ACCENT = 0x2134ff;
 

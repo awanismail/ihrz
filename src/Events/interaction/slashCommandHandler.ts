@@ -39,6 +39,7 @@ import {
 	preExecutionCooldown,
 	runCommand
 } from "../../core/commandExecutor.js";
+import { WEBSITE_URL } from "../../core/modules/guildWelcome.js";
 
 /**
  * Résout la cible réelle (commande ou sous-commande) à partir des options
@@ -120,7 +121,7 @@ export const event: BotEvent = {
 							.setEmoji(client.iHorizon_Emojis.Sparkles)
 							.setLabel(dmLang.guild_create_btn_website)
 							.setStyle(ButtonStyle.Link)
-							.setURL("https://ihorizon.org")
+							.setURL(WEBSITE_URL)
 					)
 				]
 			});

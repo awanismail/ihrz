@@ -40,6 +40,7 @@ import { Command } from "../../types/command";
 import { getPermissionByValue } from "./functions/permissonsCalculator.js";
 import { Expressions } from "./functions/randomExpression.js";
 import { tempTable } from "../Events/client/ready.js";
+import { brandText } from "./modules/branding.js";
 
 export type CommandSource = Message | ChatInputCommandInteraction<"cached">;
 
@@ -147,7 +148,7 @@ export async function checkCustomSdkGate(
 	if (
 		ctx.client.version.env !== "production" ||
 		ctx.command.name !== "custom" ||
-		ctx.command.description.startsWith("Change the iHorizon")
+		ctx.command.description.startsWith(brandText("Change the iHorizon"))
 	) {
 		return true;
 	}

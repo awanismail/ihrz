@@ -29,6 +29,8 @@
  * process they never change (computed once), so Discord's cache still works.
  */
 
+import { brand } from "../modules/branding.js";
+
 export enum iHorizonAsset {
 	/** The bot banner, per language: `{lang}` = the guild's language code (ihrz_fr-FR.png). */
 	Banner = "img/banner/ihrz_{lang}.png",
@@ -48,5 +50,18 @@ export const PROCESS_STARTED_AT = Math.round(
 
 /** The full URL of a hosted image; `lang` fills the banner's language. */
 export function iHorizonAssetURL(asset: iHorizonAsset, lang = "en-US"): string {
+	// BRAND_* images replace the iHorizon banner and logo; with only BRAND_NAME
+	// set, the bot's own avatar stands in for both.
+	if (asset === iHorizonAsset.Banner || asset === iHorizonAsset.Logo) {
+		const configured =
+			asset === iHorizonAsset.Banner
+				? (brand.bannerUrl ?? brand.logoUrl)
+				: brand.logoUrl;
+		const avatar = brand.name
+			? globalThis.client?.user?.displayAvatarURL({ size: 1024 })
+			: undefined;
+		const custom = configured?.replace("{lang}", lang) ?? avatar;
+		if (custom) return custom;
+	}
 	return `${CDN}${asset.replace("{lang}", lang)}?v=${PROCESS_STARTED_AT}`;
 }

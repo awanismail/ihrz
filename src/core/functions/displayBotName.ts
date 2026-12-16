@@ -32,6 +32,7 @@ import {
 } from "discord.js";
 import { DatabaseStructure } from "../../../types/database_structure.js";
 import { LanguageData } from "../../../types/languageData.js";
+import { brandName } from "../modules/branding.js";
 
 export async function footerBuilder(
 	guildId: string | null | undefined = ""
@@ -48,7 +49,7 @@ export async function footerBuilder(
 		: undefined;
 
 	if (!botName) {
-		botName = "iHorizon";
+		botName = brandName();
 	}
 
 	return {

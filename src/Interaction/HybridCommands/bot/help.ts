@@ -61,13 +61,19 @@ import {
 	DOCS_URL,
 	SUPPORT_URL
 } from "../../../core/modules/guildWelcome.js";
+import { brand, brandUrl } from "../../../core/modules/branding.js";
 
 // /help in Components V2: a home card (banner, counts, the category menus, links), then one card per
 // category (each command as a clickable mention with its prefix form, its /perm state and description,
 // paged), and /help <command> as a card. Only whoever ran it can browse; everything is disabled when the
 // time runs out.
 
-const SEARCH_URL = "https://www.ihorizon.org/search/";
+const SEARCH_URL = brandUrl(
+	"https://www.ihorizon.org/search/",
+	brand.docsUrl,
+	brand.websiteUrl,
+	brand.supportUrl
+);
 const TIMEOUT_MS = 840_000;
 // One section per command (text + a Details button): Discord allows 40 components in a message.
 const PAGE_SIZE = 6;

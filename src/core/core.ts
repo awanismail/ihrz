@@ -71,6 +71,7 @@ import { TemproleManager } from "./modules/tempRoleManager.js";
 import { TempbanManager } from "./modules/tempbanManager.js";
 import { Mailer } from "./Mailer.js";
 import { LastFMScrobblerManager } from "./modules/lastFMScrobblerManager.js";
+import { brandEmojis } from "./modules/branding.js";
 
 const old_slash_logs_file = `${process.cwd()}/src/files/slash.log`;
 const slash_logs_file = `${process.cwd()}/src/files/slash.log.json`;
@@ -176,7 +177,9 @@ export async function main(client: Client) {
 	}
 	// Every emoji is known before the first event: the ready handler's sync
 	// ends after events have started to arrive.
-	client.iHorizon_Emojis = savedEmojis() as typeof client.iHorizon_Emojis;
+	client.iHorizon_Emojis = brandEmojis(
+		savedEmojis()
+	) as typeof client.iHorizon_Emojis;
 
 	// Fixed order: message commands register before the hybrid ones, which
 	// refuse a name or alias already taken.

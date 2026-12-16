@@ -30,6 +30,7 @@ import logger from "../../../core/logger.js";
 import { LanguageData } from "../../../../types/languageData.js";
 
 import { SubCommand } from "../../../../types/command.js";
+import { WEBSITE_URL } from "../../../core/modules/guildWelcome.js";
 
 export const subCommand: SubCommand = {
 	run: async (
@@ -69,7 +70,7 @@ export const subCommand: SubCommand = {
 					response.track!.info.title ||
 						lang.lyrics_embed_title_unknown
 				)
-				.setURL(response.track!.info.uri || "https://www.ihorizon.org")
+				.setURL(response.track!.info.uri || WEBSITE_URL)
 				.setTimestamp()
 				.setThumbnail(response.track!.info.artworkUrl || null)
 				.setAuthor({

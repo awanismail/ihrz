@@ -21,6 +21,7 @@
 
 import { LanguageData } from "../../../types/languageData";
 import { AvailableLanguage, LangsData } from "./getLanguageData.ts";
+import { brandLangValue } from "../modules/branding.ts";
 
 // Built on first use: getLanguageData.ts imports this module too.
 let langCodes: Set<string> | null = null;
@@ -56,9 +57,12 @@ function withEmojis(
 ): LanguageData {
 	const resolved: Record<string, string | string[]> = {};
 	for (const [key, value] of Object.entries(lang)) {
-		resolved[key] = Array.isArray(value)
-			? value.map((line) => resolveEmojis(line, emojis))
-			: resolveEmojis(value, emojis);
+		resolved[key] = brandLangValue(
+			key,
+			Array.isArray(value)
+				? value.map((line) => resolveEmojis(line, emojis))
+				: resolveEmojis(value, emojis)
+		);
 	}
 	return resolved as LanguageData;
 }
@@ -80,7 +84,7 @@ export default async function getLanguageDataByCode(
 		Record<string, string> | undefined;
 	// Before the emoji sync (ready event) there is nothing to resolve yet:
 	// serve the raw strings and cache only the resolved version.
-	if (!emojis) return raw;
+	if (!emojis) return withEmojis(raw, {});
 
 	const lang = withEmojis(raw, emojis);
 	LangsData[code] = lang;

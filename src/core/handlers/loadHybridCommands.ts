@@ -32,6 +32,7 @@ import { Option } from "../../../types/option.js";
 import * as argsHelper from "../functions/method.js";
 import logger from "../logger.js";
 import { ExportedFiles } from "../modules/exportsManifest.js";
+import { brandCommand } from "../modules/branding.js";
 
 async function processOptions(
 	options: Option[],
@@ -72,7 +73,7 @@ export default async function loadCommands(client: Client): Promise<void> {
 		if (!module) continue;
 
 		if (module && module.command) {
-			const command: Command = module.command;
+			const command: Command = brandCommand(module.command);
 			i++;
 
 			if (command.options) {

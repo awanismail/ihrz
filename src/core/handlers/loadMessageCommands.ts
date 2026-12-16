@@ -25,6 +25,7 @@ import { Command } from "../../../types/command.js";
 import { ExportedFiles } from "../modules/exportsManifest.js";
 
 import { stringifyOption } from "../functions/method.js";
+import { brandCommand } from "../modules/branding.js";
 
 export interface CommandModule {
 	command: Command;
@@ -39,6 +40,7 @@ async function loadCommands(client: Client): Promise<void> {
 
 		const { command } = module as CommandModule;
 		if (!command) continue;
+		brandCommand(command);
 
 		client.content.push({
 			cmd: command.name,
