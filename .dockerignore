@@ -1,0 +1,8 @@
+.git
+node_modules
+dist
+.ihorizon
+.env
+.env.*
+!.env.example
+*.log
