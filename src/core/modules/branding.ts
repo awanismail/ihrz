@@ -71,8 +71,9 @@ const CREDIT_KEYS = new Set([
 ]);
 
 // "iHorizon" as a word: not inside emoji names (`emoji_iHorizon_Deaf`,
-// `<:iHorizon_Yes:1>`), identifiers or URLs.
-const NAME = /(?<![\w/.])iHorizon(?![\w])/g;
+// `<:iHorizon_Yes:1>`), identifiers or URLs. A possessive "s" (German
+// "iHorizons") is kept after the new name.
+const NAME = /(?<![\w/.])iHorizon(?=s?(?!\w))/g;
 const BANNER =
 	/https:\/\/www\.ihorizon\.org\/assets\/img\/banner\/ihrz_[\w{}-]+\.png/g;
 const SUPPORT = /https:\/\/discord\.gg\/ihorizon(?![\w])/g;
