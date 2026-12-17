@@ -34,9 +34,13 @@ import captcha from "../../core/captcha.js";
 import { BotEvent } from "../../../types/event.js";
 import { joinRolesToGive } from "../guildconfig/joinRole.js";
 import {
+	ARRIVAL_TTL_MS,
 	CAPTCHA_TIMEOUT_MS,
+	SCREENING_WAIT_MS,
 	captchaPassed,
 	clearCaptchaPending,
+	extendArrival,
+	hasArrival,
 	holdArrival,
 	markCaptchaPending,
 	markRejected
@@ -97,15 +101,100 @@ export const event: BotEvent = {
 	}
 };
 
+/**
+ * Members who joined on Discord's rules screening (`pending`): they cannot
+ * type before accepting the rules, so their captcha (and its timer) starts on
+ * the `guildMemberUpdate` that clears `pending`. Key: guild:user, value: the
+ * time their turn is dropped.
+ */
+const awaitingScreening = new Map<string, number>();
+
+const keyOf = (member: GuildMember) => `${member.guild.id}:${member.id}`;
+
+function sweepScreening(now = Date.now()): void {
+	for (const [key, expires] of awaitingScreening)
+		if (expires <= now) awaitingScreening.delete(key);
+}
+
+type SecurityData = {
+	channel?: string;
+	role?: string;
+	role2?: string;
+	disable?: boolean;
+};
+
 async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
-	const baseData = await client.db.get(`${member.guild.id}.SECURITY`);
+	const baseData = (await client.db.get(
+		`${member.guild.id}.SECURITY`
+	)) as SecurityData | null;
 	if (!baseData || baseData?.disable === true) return;
 
-	const data = await client.func.getLanguageData(member.guild.id);
-	const channel = member.guild.channels.cache.get(baseData?.channel);
+	const channel = member.guild.channels.cache.get(baseData?.channel ?? "");
 	if (!channel) return;
 	markCaptchaPending(member);
 	await givePendingRole(client, member, baseData?.role2);
+
+	// Read after the awaits: the cached member is patched in place, so a
+	// screening accepted meanwhile shows here and the captcha goes out now.
+	if (member.pending) {
+		sweepScreening();
+		awaitingScreening.set(keyOf(member), Date.now() + SCREENING_WAIT_MS);
+		extendArrival(member, SCREENING_WAIT_MS);
+		logger.log(
+			`[Security] Captcha waits for the rules screening in ${member.guild.id}`
+		);
+		return;
+	}
+
+	await postCaptcha(client, member, baseData, () =>
+		clearCaptchaPending(member)
+	);
+}
+
+/**
+ * `guildMemberUpdate`: a member accepted the rules screening, post the
+ * captcha now. Also covers a member who joined before a restart (pending
+ * true -> false, not tracked): they get the captcha, without the welcome.
+ */
+export async function captchaAfterScreening(
+	client: Client,
+	oldMember: GuildMember | { pending?: boolean | null },
+	newMember: GuildMember
+): Promise<void> {
+	if (!newMember.guild || newMember.user.bot || newMember.pending) return;
+	const key = keyOf(newMember);
+	sweepScreening();
+	const waited = awaitingScreening.delete(key);
+	if (!waited && !(oldMember.pending === true && !hasArrival(newMember)))
+		return;
+
+	const baseData = (await client.db.get(
+		`${newMember.guild.id}.SECURITY`
+	)) as SecurityData | null;
+	const channel = newMember.guild.channels.cache.get(baseData?.channel ?? "");
+	if (!waited) markCaptchaPending(newMember);
+	if (!baseData || baseData.disable === true || !channel) {
+		// Captcha turned off meanwhile: welcomed like on a server without one.
+		await captchaPassed(newMember, null).catch(() => {});
+		return;
+	}
+	// The welcome side is already parked: a captcha that cannot be posted
+	// welcomes now instead of leaving the member waiting forever.
+	await postCaptcha(client, newMember, baseData, () => {
+		captchaPassed(newMember, null).catch(() => {});
+	});
+}
+
+async function postCaptcha(
+	client: Client,
+	member: GuildMember,
+	baseData: SecurityData,
+	onNotPosted: () => void
+): Promise<void> {
+	const channel = member.guild.channels.cache.get(baseData.channel ?? "");
+	if (!channel) return onNotPosted();
+	extendArrival(member, ARRIVAL_TTL_MS);
+	const data = await client.func.getLanguageData(member.guild.id);
 	const { code, image } = await captcha();
 	const joinedTimestamp = member.joinedTimestamp;
 	const expiresAt = Math.floor((Date.now() + COLLECTOR_TIMEOUT_MS) / 1000);
@@ -136,7 +225,7 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			`[Security] Captcha send failed in ${member.guild.id}: ${String(error)}`
 		);
 		// No captcha after all: welcomed like on a server without one.
-		clearCaptchaPending(member);
+		onNotPosted();
 		return;
 	}
 
@@ -157,10 +246,10 @@ async function runCaptcha(client: Client, member: GuildMember): Promise<void> {
 			passed = true;
 			collector.stop("passed");
 			await member.roles
-				.add(baseData?.role, "[Security] Module")
+				.add(baseData?.role ?? "", "[Security] Module")
 				.catch(() => {});
 			await member.roles
-				.remove(baseData?.role2, "[Security] Module")
+				.remove(baseData?.role2 ?? "", "[Security] Module")
 				.catch(() => {});
 			await msg.delete().catch(() => {});
 			// Now the join roles, role saver, welcome message, join DM…

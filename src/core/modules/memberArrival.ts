@@ -51,6 +51,12 @@ export const HOLD_CAP_MS = 10_000;
 /** A pending arrival (captcha) is forgotten after this. */
 export const ARRIVAL_TTL_MS = CAPTCHA_TIMEOUT_MS + 60_000;
 
+/**
+ * A member still on Discord's rules screening (`pending`) keeps their captcha
+ * turn this long: the captcha is posted once they accept the rules.
+ */
+export const SCREENING_WAIT_MS = 24 * 60 * 60_000;
+
 /** A rejection is remembered this long (its leave event comes right after). */
 export const REJECTED_TTL_MS = 10 * 60_000;
 
@@ -202,6 +208,17 @@ export function markCaptchaPending(member: GuildMember): void {
 	beginArrival(member);
 	const entry = arrivals.get(keyOf(member))!;
 	if (entry.state === "waiting") entry.state = "captcha";
+}
+
+/** This membership is tracked (joined since the bot started, not expired). */
+export function hasArrival(member: GuildMember): boolean {
+	return arrivalOf(member) !== null;
+}
+
+/** Keeps this arrival (and its welcome context) at least `ms` from now. */
+export function extendArrival(member: GuildMember, ms: number): void {
+	const entry = arrivalOf(member);
+	if (entry) entry.expires = Math.max(entry.expires, Date.now() + ms);
 }
 
 /** The captcha could not be posted after all: welcome as if it were off. */

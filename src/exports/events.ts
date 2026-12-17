@@ -76,42 +76,43 @@ import * as m50 from "../Events/reactionrole/onReactRemove.ts";
 import * as m51 from "../Events/rolesaver/onMemberJoin.ts";
 import * as m52 from "../Events/rolesaver/onMemberLeave.ts";
 import * as m53 from "../Events/security/onMemberJoin.ts";
-import * as m54 from "../Events/starboard/onDeletedReact.ts";
-import * as m55 from "../Events/starboard/onNewReact.ts";
-import * as m56 from "../Events/starboard/skullboard/onDeletedReact.ts";
-import * as m57 from "../Events/starboard/skullboard/onNewReact.ts";
-import * as m58 from "../Events/stats/onNewMessage.ts";
-import * as m59 from "../Events/stats/onVoiceUpdate.ts";
-import * as m60 from "../Events/sticky/onNewMessage.ts";
-import * as m61 from "../Events/suggestion/onNewMessage.ts";
-import * as m62 from "../Events/ticket/deleteTicketOnLeave.ts";
-import * as m63 from "../Events/ticket/deleteTicketPanel.ts";
-import * as m64 from "../Events/ticket/deleteTicketPanelOnMessageDelete.ts";
-import * as m65 from "../Events/ticket/deleteTicketThread.ts";
-import * as m66 from "../Events/tts/messageCreate.ts";
-import * as m67 from "../Events/tts/voiceState.ts";
-import * as m68 from "../Events/utils/antiExe.ts";
-import * as m69 from "../Events/utils/autoFeur.ts";
-import * as m70 from "../Events/utils/guildOwnerSafetySetWhenMessage.ts";
-import * as m71 from "../Events/utils/leashModule.ts";
-import * as m72 from "../Events/utils/locknameModule.ts";
-import * as m73 from "../Events/utils/nickKicker.ts";
-import * as m74 from "../Events/utils/picOnlyModule.ts";
-import * as m75 from "../Events/utils/prevnamesModule.ts";
-import * as m76 from "../Events/utils/prevnamesModuleGuild.ts";
-import * as m77 from "../Events/utils/rankRoleModule.ts";
-import * as m78 from "../Events/utils/rankRoleModule_2.ts";
-import * as m79 from "../Events/utils/roleLimit.ts";
-import * as m80 from "../Events/utils/snipeModule.ts";
-import * as m81 from "../Events/utils/supportJoinModule.ts";
-import * as m82 from "../Events/utils/supportMemberModule.ts";
-import * as m83 from "../Events/utils/supportModule.ts";
-import * as m84 from "../Events/utils/supportTagModule.ts";
-import * as m85 from "../Events/utils/voiceTalkFreeze.ts";
-import * as m86 from "../Events/verify/verifyBanAdd.ts";
-import * as m87 from "../Events/verify/verifyBanRemove.ts";
-import * as m88 from "../Events/verify/verifyMemberLeave.ts";
-import * as m89 from "../Events/voicedashboard/voiceState.ts";
+import * as m54 from "../Events/security/onScreeningPassed.ts";
+import * as m55 from "../Events/starboard/onDeletedReact.ts";
+import * as m56 from "../Events/starboard/onNewReact.ts";
+import * as m57 from "../Events/starboard/skullboard/onDeletedReact.ts";
+import * as m58 from "../Events/starboard/skullboard/onNewReact.ts";
+import * as m59 from "../Events/stats/onNewMessage.ts";
+import * as m60 from "../Events/stats/onVoiceUpdate.ts";
+import * as m61 from "../Events/sticky/onNewMessage.ts";
+import * as m62 from "../Events/suggestion/onNewMessage.ts";
+import * as m63 from "../Events/ticket/deleteTicketOnLeave.ts";
+import * as m64 from "../Events/ticket/deleteTicketPanel.ts";
+import * as m65 from "../Events/ticket/deleteTicketPanelOnMessageDelete.ts";
+import * as m66 from "../Events/ticket/deleteTicketThread.ts";
+import * as m67 from "../Events/tts/messageCreate.ts";
+import * as m68 from "../Events/tts/voiceState.ts";
+import * as m69 from "../Events/utils/antiExe.ts";
+import * as m70 from "../Events/utils/autoFeur.ts";
+import * as m71 from "../Events/utils/guildOwnerSafetySetWhenMessage.ts";
+import * as m72 from "../Events/utils/leashModule.ts";
+import * as m73 from "../Events/utils/locknameModule.ts";
+import * as m74 from "../Events/utils/nickKicker.ts";
+import * as m75 from "../Events/utils/picOnlyModule.ts";
+import * as m76 from "../Events/utils/prevnamesModule.ts";
+import * as m77 from "../Events/utils/prevnamesModuleGuild.ts";
+import * as m78 from "../Events/utils/rankRoleModule.ts";
+import * as m79 from "../Events/utils/rankRoleModule_2.ts";
+import * as m80 from "../Events/utils/roleLimit.ts";
+import * as m81 from "../Events/utils/snipeModule.ts";
+import * as m82 from "../Events/utils/supportJoinModule.ts";
+import * as m83 from "../Events/utils/supportMemberModule.ts";
+import * as m84 from "../Events/utils/supportModule.ts";
+import * as m85 from "../Events/utils/supportTagModule.ts";
+import * as m86 from "../Events/utils/voiceTalkFreeze.ts";
+import * as m87 from "../Events/verify/verifyBanAdd.ts";
+import * as m88 from "../Events/verify/verifyBanRemove.ts";
+import * as m89 from "../Events/verify/verifyMemberLeave.ts";
+import * as m90 from "../Events/voicedashboard/voiceState.ts";
 
 const files: Record<string, unknown> = {
 	"antispam/onNewMessage.ts": m0,
@@ -168,42 +169,43 @@ const files: Record<string, unknown> = {
 	"rolesaver/onMemberJoin.ts": m51,
 	"rolesaver/onMemberLeave.ts": m52,
 	"security/onMemberJoin.ts": m53,
-	"starboard/onDeletedReact.ts": m54,
-	"starboard/onNewReact.ts": m55,
-	"starboard/skullboard/onDeletedReact.ts": m56,
-	"starboard/skullboard/onNewReact.ts": m57,
-	"stats/onNewMessage.ts": m58,
-	"stats/onVoiceUpdate.ts": m59,
-	"sticky/onNewMessage.ts": m60,
-	"suggestion/onNewMessage.ts": m61,
-	"ticket/deleteTicketOnLeave.ts": m62,
-	"ticket/deleteTicketPanel.ts": m63,
-	"ticket/deleteTicketPanelOnMessageDelete.ts": m64,
-	"ticket/deleteTicketThread.ts": m65,
-	"tts/messageCreate.ts": m66,
-	"tts/voiceState.ts": m67,
-	"utils/antiExe.ts": m68,
-	"utils/autoFeur.ts": m69,
-	"utils/guildOwnerSafetySetWhenMessage.ts": m70,
-	"utils/leashModule.ts": m71,
-	"utils/locknameModule.ts": m72,
-	"utils/nickKicker.ts": m73,
-	"utils/picOnlyModule.ts": m74,
-	"utils/prevnamesModule.ts": m75,
-	"utils/prevnamesModuleGuild.ts": m76,
-	"utils/rankRoleModule.ts": m77,
-	"utils/rankRoleModule_2.ts": m78,
-	"utils/roleLimit.ts": m79,
-	"utils/snipeModule.ts": m80,
-	"utils/supportJoinModule.ts": m81,
-	"utils/supportMemberModule.ts": m82,
-	"utils/supportModule.ts": m83,
-	"utils/supportTagModule.ts": m84,
-	"utils/voiceTalkFreeze.ts": m85,
-	"verify/verifyBanAdd.ts": m86,
-	"verify/verifyBanRemove.ts": m87,
-	"verify/verifyMemberLeave.ts": m88,
-	"voicedashboard/voiceState.ts": m89
+	"security/onScreeningPassed.ts": m54,
+	"starboard/onDeletedReact.ts": m55,
+	"starboard/onNewReact.ts": m56,
+	"starboard/skullboard/onDeletedReact.ts": m57,
+	"starboard/skullboard/onNewReact.ts": m58,
+	"stats/onNewMessage.ts": m59,
+	"stats/onVoiceUpdate.ts": m60,
+	"sticky/onNewMessage.ts": m61,
+	"suggestion/onNewMessage.ts": m62,
+	"ticket/deleteTicketOnLeave.ts": m63,
+	"ticket/deleteTicketPanel.ts": m64,
+	"ticket/deleteTicketPanelOnMessageDelete.ts": m65,
+	"ticket/deleteTicketThread.ts": m66,
+	"tts/messageCreate.ts": m67,
+	"tts/voiceState.ts": m68,
+	"utils/antiExe.ts": m69,
+	"utils/autoFeur.ts": m70,
+	"utils/guildOwnerSafetySetWhenMessage.ts": m71,
+	"utils/leashModule.ts": m72,
+	"utils/locknameModule.ts": m73,
+	"utils/nickKicker.ts": m74,
+	"utils/picOnlyModule.ts": m75,
+	"utils/prevnamesModule.ts": m76,
+	"utils/prevnamesModuleGuild.ts": m77,
+	"utils/rankRoleModule.ts": m78,
+	"utils/rankRoleModule_2.ts": m79,
+	"utils/roleLimit.ts": m80,
+	"utils/snipeModule.ts": m81,
+	"utils/supportJoinModule.ts": m82,
+	"utils/supportMemberModule.ts": m83,
+	"utils/supportModule.ts": m84,
+	"utils/supportTagModule.ts": m85,
+	"utils/voiceTalkFreeze.ts": m86,
+	"verify/verifyBanAdd.ts": m87,
+	"verify/verifyBanRemove.ts": m88,
+	"verify/verifyMemberLeave.ts": m89,
+	"voicedashboard/voiceState.ts": m90
 };
 
 export default files;
